@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href='{{ asset("css/global.css") }}' />
+        <link rel="stylesheet" href="{{ asset('css/'. $title. '.css') }}" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ميديكل هاب | منصة الكورسات الطبية</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+        
+    </head>
+    <body>
+    
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="القائمة الرئيسية">
+    <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="الصفحة الرئيسية">
+        <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14H8v-2h4v2zm3-4H8v-2h7v2zm0-4H8V7h7v2z"/></svg>
+        </div>
+        <span class="nav-logo-text">ميديكل<span>هاب</span></span>
+    </a>
+
+    <ul class="nav-links" role="list">
+        <li><a href="{{ route('home') }}" class="active">الرئيسية</a></li>
+        <li><a href="{{ route('courses.index') }}" class="">الكورسات</a></li>
+        <li><a href="#about" class="">من نحن</a></li>
+        <li><a href="{{ route('contact') }}" class="">اتصل بنا</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <a href="{{ route('login') }}"    class="btn btn-outline">تسجيل الدخول</a>
+        <a href="{{ route('register') }}" class="btn btn-primary">إنشاء حساب</a>
+    </div>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav-mobile" id="mobileMenu" role="menu">
+    <a href="#hero"       role="menuitem">الرئيسية</a>
+    <a href="{{ route('courses.index') }}" role="menuitem">الكورسات</a>
+    <a href="#about"      role="menuitem">من نحن</a>
+    <a href="{{ route('contact') }}"        role="menuitem">اتصل بنا</a>
+    <div class="mobile-actions">
+    <a href="{{ route('login') }}"    class="btn btn-outline">تسجيل الدخول</a>
+    <a href="{{ route('register') }}" class="btn btn-primary">إنشاء حساب</a>
+    </div>
+</div>
+
+    <!-- Content -->
+
+    <div class="content">
+        @yield("content")
+    </div>
+
+
+<!-- FOOTER -->
+<footer id="footer" aria-label="تذييل الصفحة">
+    <div class="container">
+    <div class="footer-grid">
+        <div class="footer-brand">
+        <a href="#" class="nav-logo footer-brand-logo">
+            <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14H8v-2h4v2zm3-4H8v-2h7v2zm0-4H8V7h7v2z"/></svg></div>
+            <span class="nav-logo-text">ميديكل<span>هاب</span></span>
+        </a>
+        <p class="footer-desc">منصة تعليمية طبية متخصصة تهدف إلى تطوير مهارات الطلاب والخريجين في مجال الطب والعلوم الصحية.</p>
+        <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-btn" aria-label="إنستغرام"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-btn" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" class="youtube-play-icon"/></svg></a>
+        </div>
+        </div>
+        <div>
+        <h4 class="footer-col-title">روابط سريعة</h4>
+        <ul class="footer-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#why">مميزاتنا</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="{{ route('contact') }}">اتصل بنا</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+        </ul>
+        </div>
+        <div>
+        <h4 class="footer-col-title">اقسام الكورسات</h4>
+        <ul class="footer-links">
+            <li><a href="{{ route('courses.index') }}?specialty=all">جميع الأقسام</a></li>
+            <li><a href="{{ route('courses.index') }}?specialty=طب بشري">الطب البشري</a></li>
+            <li><a href="{{ route('courses.index') }}?specialty=أسنان">طب الأسنان</a></li>
+            <li><a href="{{ route('courses.index') }}?specialty=صيدلة">الصيدلة</a></li>
+            <li><a href="{{ route('courses.index') }}?specialty=علاج طبيعي">العلاج الطبيعي</a></li>
+        </ul>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 ميديكل هاب. جميع الحقوق محفوظة.</p></div>
+    </div>
+</footer>
+
+<button id="scroll-top" aria-label="العودة إلى الأعلى">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+
+</body>
+</html>
