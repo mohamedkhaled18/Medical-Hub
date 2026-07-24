@@ -10,6 +10,7 @@ class Tutor extends Model
         'user_id',
         'medical_specialization',
         'personal_brief',
+        'status',
     ];
 
     /**
@@ -26,5 +27,13 @@ class Tutor extends Model
     public function courses()
     {
         return $this->hasMany(Course::class);
+    }
+
+    /**
+     * Get the withdrawal requests for the tutor.
+     */
+    public function withdrawRequests()
+    {
+        return $this->hasMany(WithdrawRequest::class);
     }
 }

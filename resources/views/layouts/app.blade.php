@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8" />
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <link rel="stylesheet" href='{{ asset("css/global.css") }}' />
         <link rel="stylesheet" href="{{ asset('css/'. $title. '.css') }}" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,8 +32,19 @@
     </ul>
 
     <div class="nav-actions">
-        <a href="{{ route('login') }}"    class="btn btn-outline">تسجيل الدخول</a>
-        <a href="{{ route('register') }}" class="btn btn-primary">إنشاء حساب</a>
+        @auth
+            @if (auth()->user()->isAdmin())
+                <a href="{{ route('admin-dashboard') }}" class="btn btn-outline">لوحة التحكم</a>
+            @elseif (auth()->user()->isTutor())
+                <a href="{{ route('instructor-dashboard') }}" class="btn btn-outline">لوحة التحكم</a>
+            @else
+                <a href="{{ route('student-dashboard') }}" class="btn btn-outline">لوحة التحكم</a>
+            @endif
+            <a href="{{ route('logout') }}" class="btn btn-primary">تسجيل الخروج</a>
+        @else
+            <a href="{{ route('login') }}"    class="btn btn-outline">تسجيل الدخول</a>
+            <a href="{{ route('register') }}" class="btn btn-primary">إنشاء حساب</a>
+        @endauth
     </div>
 
     <button class="nav-hamburger" id="hamburger" aria-label="فتح القائمة" aria-expanded="false">
@@ -43,13 +55,24 @@
 
 <!-- Mobile Menu -->
 <div class="nav-mobile" id="mobileMenu" role="menu">
-    <a href="#hero"       role="menuitem">الرئيسية</a>
+    <a href="{{ route('home') }}"       role="menuitem">الرئيسية</a>
     <a href="{{ route('courses.index') }}" role="menuitem">الكورسات</a>
     <a href="#about"      role="menuitem">من نحن</a>
     <a href="{{ route('contact') }}"        role="menuitem">اتصل بنا</a>
     <div class="mobile-actions">
-    <a href="{{ route('login') }}"    class="btn btn-outline">تسجيل الدخول</a>
-    <a href="{{ route('register') }}" class="btn btn-primary">إنشاء حساب</a>
+        @auth
+            @if (auth()->user()->isAdmin())
+                <a href="{{ route('admin-dashboard') }}" class="btn btn-outline">لوحة التحكم</a>
+            @elseif (auth()->user()->isTutor())
+                <a href="{{ route('instructor-dashboard') }}" class="btn btn-outline">لوحة التحكم</a>
+            @else
+                <a href="{{ route('student-dashboard') }}" class="btn btn-outline">لوحة التحكم</a>
+            @endif
+            <a href="{{ route('logout') }}" class="btn btn-primary">تسجيل الخروج</a>
+        @else
+            <a href="{{ route('login') }}"    class="btn btn-outline">تسجيل الدخول</a>
+            <a href="{{ route('register') }}" class="btn btn-primary">إنشاء حساب</a>
+        @endauth
     </div>
 </div>
 
@@ -104,7 +127,6 @@
 <button id="scroll-top" aria-label="العودة إلى الأعلى">
     <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
-
-
+@stack('scripts')
 </body>
 </html>

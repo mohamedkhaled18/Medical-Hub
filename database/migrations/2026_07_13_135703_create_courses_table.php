@@ -21,7 +21,7 @@ return new class extends Migration
             $table->text('prerequisites')->nullable();
             $table->string('specialization');
             $table->integer('duration_hours')->default(0);
-            $table->enum('status', ['draft', 'published'])->default('draft');
+            $table->enum('status', ['نشط', 'غير نشط', 'قيد المراجعة'])->default('نشط');
             $table->timestamps();
         });
     }

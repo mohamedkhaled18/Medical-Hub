@@ -51,9 +51,9 @@
   </div>
 </div>
       <div class="nav-user" onclick="navigate('profile')">
-        <div class="nav-avatar">أد</div>
+        <div class="nav-avatar">{{ mb_substr(auth()->user()->first_name, 0, 2) }}</div>
         <div>
-          <div class="nav-user-name">أدمن الموقع</div>
+          <div class="nav-user-name">{{ auth()->user()->name }}</div>
           <div class="nav-user-role">مدير النظام</div>
         </div>
       </div>
@@ -108,7 +108,7 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         الإعدادات
       </div>
-      <button class="sidebar-logout" onclick="window.location.href='{{ route('login') }}'">
+      <button class="sidebar-logout" onclick="window.location.href='{{ route('logout') }}'">
         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         تسجيل الخروج
       </button>
@@ -251,17 +251,17 @@
       <div class="sec-head" style="margin-bottom:18px"><span class="sec-title" style="font-size:1.3rem">الملف الشخصي</span></div>
       <div class="info-card">
         <div style="display:flex;align-items:center;gap:20px;margin-bottom:24px;flex-wrap:wrap">
-          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--color-admin),var(--color-primary));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:1.5rem;color:white;flex-shrink:0">أد</div>
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--color-admin),var(--color-primary));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:1.5rem;color:white;flex-shrink:0">{{ mb_substr(auth()->user()->first_name, 0, 2) }}</div>
           <div>
-            <div style="font-family:var(--font-display);font-weight:900;font-size:1.2rem;color:var(--color-text)">أدمن الموقع</div>
-            <div style="font-size:0.83rem;color:var(--color-text-muted);margin-bottom:6px">admin@medicalhub.com</div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:1.2rem;color:var(--color-text)">{{ auth()->user()->name }}</div>
+            <div style="font-size:0.83rem;color:var(--color-text-muted);margin-bottom:6px">{{ auth()->user()->email }}</div>
             <span class="pill pill-purple">⚙ مدير النظام</span>
           </div>
         </div>
         <div class="form-grid">
-          <div class="form-group"><label class="form-label">الاسم</label><input class="form-input" value="أدمن الموقع" type="text"/></div>
-          <div class="form-group"><label class="form-label">رقم الهاتف</label><input class="form-input" value="01000000000" type="tel"/></div>
-          <div class="form-group full"><label class="form-label">البريد الإلكتروني</label><input class="form-input" value="admin@medicalhub.com" type="email" readonly/></div>
+          <div class="form-group"><label class="form-label">الاسم</label><input class="form-input" value="{{ auth()->user()->name }}" type="text"/></div>
+          <div class="form-group"><label class="form-label">رقم الهاتف</label><input class="form-input" value="{{ auth()->user()->phone_number }}" type="tel"/></div>
+          <div class="form-group full"><label class="form-label">البريد الإلكتروني</label><input class="form-input" value="{{ auth()->user()->email }}" type="email" readonly/></div>
         </div>
         <div style="margin-top:18px;display:flex;gap:10px">
           <button class="btn btn-admin" onclick="showToast('تم حفظ التغييرات','success')">حفظ التغييرات</button>

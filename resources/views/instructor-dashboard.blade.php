@@ -37,9 +37,9 @@
         </div>
       </div>
       <div class="nav-user" onclick="navigate('profile')">
-        <div class="nav-avatar">دك</div>
+        <div class="nav-avatar">د.{{ mb_substr(auth()->user()->first_name, 0, 1) }}</div>
         <div>
-          <div class="nav-user-name">د. كريم الشريف</div>
+          <div class="nav-user-name">د. {{ auth()->user()->name }}</div>
           <div class="nav-user-role">مدرب</div>
         </div>
       </div>
@@ -95,7 +95,7 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         الإعدادات
       </div>
-      <button class="sidebar-logout" onclick="window.location.href='{{ route('login') }}'">
+      <button class="sidebar-logout" onclick="window.location.href='{{ route('logout') }}'">
         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         تسجيل الخروج
       </button>
@@ -109,7 +109,7 @@
     <section class="page-section active" id="sec-home">
       <div class="welcome-bar">
         <div class="welcome-badge"><span class="welcome-badge-dot"></span>لوحة تحكم المدرب</div>
-        <h2>أهلاً، د. كريم! 👋</h2>
+        <h2>أهلاً، د. {{ auth()->user()->first_name }}! 👋</h2>
         <p>تابع أداء كورساتك وتقدم طلابك من هنا</p>
       </div>
 
@@ -378,44 +378,44 @@
       </div>
       <div class="profile-card">
         <div class="profile-header">
-          <div class="profile-avatar-big">دك</div>
+          <div class="profile-avatar-big">د.{{ mb_substr(auth()->user()->first_name, 0, 1) }}</div>
           <div class="profile-info">
-            <h2>د. كريم الشريف</h2>
-            <p>karim.alsharif@email.com</p>
+            <h2>د. {{ auth()->user()->name }}</h2>
+            <p>{{ auth()->user()->email }}</p>
             <div class="profile-spec-pill">
               <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:var(--color-primary)"><path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z"/></svg>
-              مدرب · طب بشري
+              مدرب · {{ auth()->user()->tutor ? auth()->user()->tutor->medical_specialization : 'تخصص غير محدد' }}
             </div>
           </div>
         </div>
         <div class="form-grid">
           <div class="form-group">
             <label class="form-label">الاسم الأول</label>
-            <input class="form-input" value="كريم" type="text"/>
-          </div>
-                    <div class="form-group">
-            <label class="form-label">الاسم الثاني</label>
-            <input class="form-input" value="الشريف" type="text"/>
+            <input class="form-input" value="{{ auth()->user()->first_name }}" type="text"/>
           </div>
           <div class="form-group">
-            <label class="form-label">اسم الثالث</label>
-            <input class="form-input" value="محمود" type="text"/>
+            <label class="form-label">الاسم الثاني</label>
+            <input class="form-input" value="{{ auth()->user()->second_name }}" type="text"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الاسم الثالث</label>
+            <input class="form-input" value="{{ auth()->user()->last_name }}" type="text"/>
           </div>
           <div class="form-group">
             <label class="form-label">رقم الهاتف</label>
-            <input class="form-input" value="01098765432" type="tel"/>
+            <input class="form-input" value="{{ auth()->user()->phone_number }}" type="tel"/>
           </div>
           <div class="form-group">
             <label class="form-label">التخصص</label>
-            <input class="form-input" value="طب بشري — تشريح" type="text"/>
+            <input class="form-input" value="{{ auth()->user()->tutor ? auth()->user()->tutor->medical_specialization : '' }}" type="text"/>
           </div>
           <div class="form-group full">
             <label class="form-label">البريد الإلكتروني</label>
-            <input class="form-input" value="karim.alsharif@email.com" type="email" readonly/>
+            <input class="form-input" value="{{ auth()->user()->email }}" type="email" readonly/>
           </div>
           <div class="form-group full">
             <label class="form-label">نبذة تعريفية</label>
-            <textarea class="form-textarea">دكتوراه في علم التشريح البشري من جامعة القاهرة، خبرة تدريسية تتجاوز ١٠ سنوات في كليات الطب.</textarea>
+            <textarea class="form-textarea">{{ auth()->user()->tutor ? auth()->user()->tutor->personal_brief : '' }}</textarea>
           </div>
         </div>
         <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
